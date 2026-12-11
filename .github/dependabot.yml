@@ -10,6 +10,12 @@ updates:
         dependency-type: development
       production-dependencies:
         dependency-type: production
+    ignore:
+      # typescript-eslint@8 (latest 8.75.0) peers on typescript >=4.8.4 <6.1.0.
+      # TypeScript 7 cannot be installed with npm ci until that peer range moves.
+      - dependency-name: typescript
+        versions:
+          - ">=6.1.0"
   - package-ecosystem: github-actions
     directory: /
     schedule:
